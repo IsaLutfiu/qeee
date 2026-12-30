@@ -1,0 +1,225 @@
+/* Header pill, closing call to action and footer: the frame of every page. */
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: absolute;
+  z-index: 20;
+  top: 24px;
+  left: 0;
+  right: 0;
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--wrap);
+  height: 66px;
+  margin-inline: auto;
+  padding: 0 13px 0 21px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.2);
+  backdrop-filter: blur(24px);
+}
+
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px / 1 var(--display);
+  white-space: nowrap;
+}
+
+.lockup svg {
+  width: 24px;
+  height: 28px;
+}
+
+.nav__links {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  gap: 32px;
+  translate: -50% 0;
+  font: 400 14px / 24px var(--display);
+  white-space: nowrap;
+}
+
+.nav__links a {
+  position: relative;
+}
+
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.35s;
+}
+
+.nav__links a:hover::after,
+.nav__links a[aria-current="page"]::after {
+  transform: none;
+}
+
+.nav__extra {
+  display: none;
+}
+
+.nav__cta {
+  font-family: var(--display);
+}
+
+.nav__toggle {
+  display: none;
+}
+
+/* ---------- Call to action ---------- */
+
+.cta {
+  padding: 130px 20px 110px;
+  text-align: center;
+}
+
+.cta p {
+  max-width: 620px;
+  margin: 26px auto 24px;
+  color: rgb(255 255 255 / 0.95);
+  font: 400 15px / 28px var(--display);
+}
+
+/* ---------- Footer: a sunrise from the bottom edge ---------- */
+
+.site-footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  min-height: 328px;
+  padding: 0 20px 36px;
+  background: radial-gradient(70% 85% at 50% 100%, var(--shine) 0%, var(--glow) 28%, var(--glow-deep) 52%, var(--dark) 72%, transparent 100%);
+  text-align: center;
+  font: 400 14px / 20px var(--display);
+}
+
+.footer__logo {
+  opacity: 0.85;
+}
+
+.footer__logo .lockup svg {
+  width: 26px;
+  height: 30px;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  color: var(--muted);
+}
+
+.site-footer nav a:hover {
+  color: #fff;
+}
+
+.site-footer p {
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- Phones and tablets ---------- */
+
+@media (max-width: 900px) {
+  .site-header {
+    top: 12px;
+  }
+
+  .nav {
+    height: 58px;
+    padding: 0 10px 0 18px;
+  }
+
+  .nav__cta {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .nav__toggle i {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: #000;
+    transition:
+      translate 0.3s,
+      rotate 0.3s;
+  }
+
+  .nav.open .nav__toggle i:first-child {
+    translate: 0 4px;
+    rotate: 45deg;
+  }
+
+  .nav.open .nav__toggle i:last-child {
+    translate: 0 -4px;
+    rotate: -45deg;
+  }
+
+  .nav__links {
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 22px 18px;
+    translate: none;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 24px;
+    background: var(--dark);
+    font-size: 17px;
+    line-height: 40px;
+  }
+
+  .nav.open .nav__links {
+    display: flex;
+  }
+
+  .nav__links a::after {
+    display: none;
+  }
+
+  .nav__links a[aria-current="page"] {
+    color: var(--accent);
+  }
+
+  .nav__extra {
+    display: block;
+  }
+
+  .cta {
+    padding: 80px 20px 60px;
+  }
+
+  .site-footer {
+    min-height: 300px;
+    font-size: 13px;
+  }
+}

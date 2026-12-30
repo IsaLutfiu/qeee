@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Bolder Agency</title>
+  <meta name="description" content="Contact Bolder Agency about a new project or a collaboration.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237024d6'/%3E%3Cpath transform='translate(13 10)' fill='white' d='M2 2h9v40H2zM14 2h8a9.5 9.5 0 0 1 0 19h-8zM14 23h11a9.5 9.5 0 0 1 0 19H14z'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@300,400,500,600,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/projects.css">
+  <script src="scripts/boot.js"></script>
+</head>
+<body data-page="contact">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-header></header>
+
+  <main id="main">
+    <section class="panel panel--contact">
+      <div class="contact">
+        <div class="contact__about">
+          <p class="badge reveal">Contact Us</p>
+          <h1 class="title grad reveal">Our Contact</h1>
+          <p class="reveal">Get in touch about a new project, a collaboration or a question about something we could build for you.</p>
+          <p class="reveal">Send us the idea, even if it is still rough. We will help you shape it.</p>
+          <ul class="ways reveal" data-ways></ul>
+        </div>
+
+        <form class="form reveal" id="form">
+          <label>E-Mail
+            <input type="email" name="email" autocomplete="email" placeholder="your@email.com" maxlength="120" required>
+          </label>
+          <label>Fullname
+            <input type="text" name="fullname" autocomplete="name" placeholder="Your name" maxlength="80" required>
+          </label>
+          <label>Message
+            <textarea name="message" placeholder="Your full message..." maxlength="1200" required></textarea>
+          </label>
+          <button type="submit" class="btn btn--white">
+            Submit
+            <svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg>
+          </button>
+          <p class="form__status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+    <section class="cta" data-cta></section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+
+  <noscript><p>Turn on JavaScript to see this site in full.</p></noscript>
+
+  <script src="scripts/content.js" defer></script>
+  <script src="scripts/layout.js" defer></script>
+  <script src="scripts/projects.js" defer></script>
+  <script src="scripts/contact-form.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>
